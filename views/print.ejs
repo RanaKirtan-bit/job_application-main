@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Details</title>
+    <link rel="stylesheet" href="/css/form.css">
+</head>
+
+<body>
+    <center>
+        <h2>Job Application Details</h2>
+    </center>
+
+    <form id="print_form">
+        <fieldset>
+            <legend>Basic Detail</legend>
+            <table>
+                <tr>
+                    <td><label for="fname">First Name</label></td>
+                    <td><input type="text" name="fname" id="fname" value="<%= applicant.first_name %>" disabled></td>
+                    <td><label for="lname">Last Name</label></td>
+                    <td><input type="text" name="lname" id="lname" value="<%= applicant.last_name %>" disabled></td>
+                </tr>
+                <tr>
+                    <td><label for="designation">Designation</label></td>
+                    <td><input type="text" name="designation" id="designation" value="<%= applicant.designation %>" disabled></td>
+                    <td><label for="address1">Address 1</label></td>
+                    <td><input type="text" name="address1" id="address1" value="<%= applicant.address1 %>" disabled></td>
+                </tr>
+                <tr>
+                    <td><label for="email">Email</label></td>
+                    <td><input type="text" name="email" id="email" value="<%= applicant.email %>" disabled></td>
+                    <td><label for="address2">Address 2 (Optional)</label></td>
+                    <td><input type="text" name="address2" id="address2" value="<%= applicant.address2 %>" disabled></td>
+                </tr>
+                <tr>
+                    <td><label for="phone">Phone Number</label></td>
+                    <td><input type="text" name="phone" id="phone" value="<%= applicant.phone %>" disabled></td>
+                    <td><label for="city">City</label></td>
+                    <td><input type="text" name="city" id="city" value="<%= applicant.city %>" disabled></td>
+                </tr>
+                <tr>
+                    <td><label for="state">State</label></td>
+                    <td>
+                        <select name="state" id="state" disabled>
+                            <option value="Gujarat"        <%= applicant.state === 'Gujarat'        ? 'selected' : '' %>>Gujarat</option>
+                            <option value="Madhya Pradesh" <%= applicant.state === 'Madhya Pradesh' ? 'selected' : '' %>>Madhya Pradesh</option>
+                            <option value="Maharastra"     <%= applicant.state === 'Maharastra'     ? 'selected' : '' %>>Maharastra</option>
+                            <option value="Tamil Nadu"     <%= applicant.state === 'Tamil Nadu'     ? 'selected' : '' %>>Tamil Nadu</option>
+                        </select>
+                    </td>
+                    <td><label for="zipcode">Zip Code</label></td>
+                    <td><input type="text" name="zipcode" id="zipcode" value="<%= applicant.zipcode %>" disabled></td>
+                </tr>
+                <tr>
+                    <td><label for="gender">Gender</label></td>
+                    <td>
+                        <input type="radio" name="gender" value="Male"   <%= applicant.gender === 'Male'   ? 'checked' : '' %> disabled>Male
+                        <input type="radio" name="gender" value="Female" <%= applicant.gender === 'Female' ? 'checked' : '' %> disabled>Female
+                    </td>
+                    <td><label for="relation">Relationship Status</label></td>
+                    <td>
+                        <select name="relationship_status" id="relation" disabled>
+                            <option value="single"  <%= applicant.relationship === 'single'  ? 'selected' : '' %>>Single</option>
+                            <option value="married" <%= applicant.relationship === 'married' ? 'selected' : '' %>>Married</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="dob">Date Of Birth</label></td>
+                    <td><input type="date" name="dob" id="dob" value="<%= new Date(applicant.birth_date - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0] %>" disabled></td>
+                </tr>
+            </table>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>Education Detail</legend>
+            <table>
+                <tbody id="education">
+                    <% education.forEach(edu => { %>
+                        <tr>
+                            <td><label>Course</label><br><input type="text" name="course[]" value="<%= edu.course_name %>" disabled></td>
+                            <td><label>Passing Year</label><br><input type="text" name="passing_year[]" value="<%= edu.passing_year %>" disabled></td>
+                            <td><label>University/Board</label><br><input type="text" name="university[]" value="<%= edu.board_university %>" disabled></td>
+                            <td><label>Result</label><br><input type="text" name="result[]" value="<%= edu.result %>" disabled></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>Work Experience</legend>
+            <table>
+                <tbody id="experience">
+                    <% work.forEach(w => { %>
+                        <tr>
+                            <td><label>Company Name</label><br><input type="text" name="company_name[]" value="<%= w.company_name %>" disabled></td>
+                            <td><label>Designation</label><br><input type="text" name="designation[]" value="<%= w.work_designation %>" disabled></td>
+                            <td><label>From</label><br><input type="date" name="from[]" value="<%= new Date(w.work_from - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0] %>" disabled></td>
+                            <td><label>To</label><br><input type="date" name="to[]" value="<%= new Date(w.work_to - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0] %>" disabled></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <table>
+            <tr>
+                <td>
+                    <fieldset>
+                        <legend>Language Known</legend>
+                        <table id="languages">
+                            <%
+                                const langMap = {};
+                                langKnown.forEach(l => { langMap[l.language_id] = l; });
+                            %>
+                            <% languages.forEach(lang => {
+                                const known = langMap[lang.language_id] || null;
+                            %>
+                                <tr>
+                                    <td>
+                                        <input type="checkbox" <%= known ? 'checked' : '' %> disabled>
+                                        <%= lang.language_name %>
+                                    </td>
+                                    <td><input type="checkbox" <%= (known && known.can_read)  ? 'checked' : '' %> disabled>Read</td>
+                                    <td><input type="checkbox" <%= (known && known.can_write) ? 'checked' : '' %> disabled>Write</td>
+                                    <td><input type="checkbox" <%= (known && known.can_speak) ? 'checked' : '' %> disabled>Speak</td>
+                                </tr>
+                            <% }) %>
+                        </table>
+                    </fieldset>
+                </td>
+                <td>
+                    <fieldset>
+                        <legend>Technologies You Know</legend>
+                        <table id="technologies">
+                            <%
+                                /* Build a lookup: technology_id -> known record */
+                                const techMap = {};
+                                techKnown.forEach(t => { techMap[t.technology_id] = t; });
+                            %>
+                            <% technologies.forEach(tech => {
+                                const known = techMap[tech.technology_id] || null;
+                            %>
+                                <tr>
+                                    <td>
+                                        <input type="checkbox" <%= known ? 'checked' : '' %> disabled>
+                                        <%= tech.technology_name %>
+                                    </td>
+                                    <td><input type="radio" <%= (known && known.is_beginner)     ? 'checked' : '' %> disabled>Beginner</td>
+                                    <td><input type="radio" <%= (known && known.is_intermediate) ? 'checked' : '' %> disabled>Intermediate</td>
+                                    <td><input type="radio" <%= (known && known.is_expert)       ? 'checked' : '' %> disabled>Expert</td>
+                                </tr>
+                            <% }) %>
+                        </table>
+                    </fieldset>
+                </td>
+            </tr>
+        </table>
+        <br>
+
+        <fieldset>
+            <legend>Reference Contact</legend>
+            <table>
+                <tbody id="contacts">
+                    <% references.forEach(reference => { %>
+                        <tr>
+                            <td><label>Name</label><br><input type="text" name="name[]" value="<%= reference.reference_name %>" disabled></td>
+                            <td><label>Contact Number</label><br><input type="text" name="number[]" value="<%= reference.contact_number %>" disabled></td>
+                            <td><label>Relation</label><br><input type="text" name="relation[]" value="<%= reference.relation %>" disabled></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </fieldset>
+        <br>
+
+        <fieldset>
+            <legend>Preferences</legend>
+            <table>
+                <tr>
+                    <td><label for="location">Preferred Location</label></td>
+                    <td>
+                        <%
+                            const prefLocIds = locations.map(l => l.location_id);
+                        %>
+                        <select name="location" id="location" multiple size="4" disabled>
+                            <% allLocations.forEach(loc => { %>
+                                <option value="<%= loc.location_id %>" <%= prefLocIds.includes(loc.location_id) ? 'selected' : '' %>>
+                                    <%= loc.location_name %>
+                                </option>
+                            <% }) %>
+                        </select>
+                    </td>
+                    <td><label for="notice_period">Notice Period</label></td>
+                    <td><input type="text" name="notice_period" id="notice_period" value="<%= preferences.notice_period %>" disabled></td>
+                    <td><label for="department">Department</label></td>
+                    <td>
+                        <select name="department" id="department" disabled>
+                            <option value="Development" <%= preferences.department === 'Development' ? 'selected' : '' %>>Development</option>
+                            <option value="Design"      <%= preferences.department === 'Design'      ? 'selected' : '' %>>Design</option>
+                            <option value="Marketing"   <%= preferences.department === 'Marketing'   ? 'selected' : '' %>>Marketing</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <label for="expected_ctc">Expected CTC</label>
+                        <input type="text" name="expected_ctc" id="expected_ctc" value="<%= preferences.expected_ctc %>" disabled>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding-left: 320px;">
+                        <label for="current_ctc">Current CTC</label>
+                        <input type="text" name="current_ctc" id="current_ctc" value="<%= preferences.current_ctc %>" disabled>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+        <br>
+
+        <div id="set_reset">
+            <button type="button" onclick="window.print()">Print</button>
+        </div>
+
+    </form>
+    <!-- No script needed - all data rendered server-side -->
+</body>
+
+</html>
